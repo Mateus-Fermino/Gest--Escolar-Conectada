@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro de Pessoas</title>
+  <style>
+    :root {
+      --primary: #3498db;
+      --success: #2ecc71;
+      --danger: #e74c3c;
+      --warning: #f39c12;
+      --dark: #34495e;
+      --light: #ecf0f1;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    body {
+      background-color: #f5f5f5;
+      color: #333;
+      line-height: 1.6;
+    }
+    
+    header {
+      background-color: var(--dark);
+      color: white;
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+    
+    .card {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    
+    h1, h2 {
+      margin-bottom: 1rem;
+      color: var(--dark);
+    }
+    
+    form {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+    
+    .form-group {
+      margin-bottom: 1rem;
+    }
+    
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: var(--dark);
+    }
+    
+    input, select {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 1rem;
+    }
+    
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    
+    .radio-group {
+      display: flex;
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+    
+    .radio-option {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .form-actions {
+      grid-column: span 2;
+      display: flex;
+      justify-content: flex-end;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 4px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-primary {
+      background-color: var(--primary);
+      color: white;
+    }
+    
+    .btn-success {
+      background-color: var(--success);
+      color: white;
+    }
+    
+    .btn-danger {
+      background-color: var(--danger);
+      color: white;
+    }
+    
+    .btn-warning {
+      background-color: var(--warning);
+      color: white;
+    }
+    
+    .btn:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+    
+    th, td {
+      padding: 1rem;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+    
+    th {
+      background-color: var(--dark);
+      color: white;
+    }
+    
+    tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+    
+    tr:hover {
+      background-color: #f1f1f1;
+    }
+    
+    .action-btns {
+      display: flex;
+      gap: 0.5rem;
+    }
+    
+    .no-data {
+      text-align: center;
+      padding: 2rem;
+      color: #777;
+    }
+    
+    @media (max-width: 768px) {
+      form {
+        grid-template-columns: 1fr;
+      }
+      
+      .form-actions {
+        grid-column: span 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Cadastro de Pessoas</h1>
+  </header>
+  
+  <div class="container">
+    <div class="card">
+      <h2>Formulário de Cadastro</h2>
+      <form id="cadastroForm">
+        <input type="hidden" id="pessoaId">
+        
+        <div class="form-group">
+          <label for="codigo">Código (ID):</label>
+          <input type="text" id="codigo" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="nome">Nome Completo:</label>
+          <input type="text" id="nome" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="email">E-mail:</label>
+          <input type="email" id="email" required>
+        </div>
+        
+        <div class="form-group">
+          <label>Sexo:</label>
+          <div class="radio-group">
+            <label class="radio-option">
+              <input type="radio" name="sexo" value="masculino" required> Masculino
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="sexo" value="feminino"> Feminino
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="sexo" value="nao_binario"> Não Binário
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="sexo" value="outros"> Outros
+            </label>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="tipo">Tipo de Pessoa:</label>
+          <select id="tipo" required>
+            <option value="">Selecione...</option>
+            <option value="aluno">Aluno</option>
+            <option value="professor">Professor</option>
+            <option value="funcionario">Funcionário</option>
+          </select>
+        </div>
+        
+        <div class="form-actions">
+          <button type="button" id="btnCancelar" class="btn btn-warning">Cancelar</button>
+          <button type="submit" id="btnSalvar" class="btn btn-success">Cadastrar</button>
+        </div>
+      </form>
+    </div>
+    
+    <div class="card">
+      <h2>Pessoas Cadastradas</h2>
+      <div id="listaPessoas">
+        <table>
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Nome</th>
+              <th>E-mail</th>
+              <th>Sexo</th>
+              <th>Tipo</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="tabelaPessoas">
+            <!-- Dados serão carregados aqui via JavaScript -->
+          </tbody>
+        </table>
+        <div id="semRegistros" class="no-data">Nenhuma pessoa cadastrada ainda.</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const API_BASE = 'http://localhost:3000';
+      const form = document.getElementById('cadastroForm');
+      const tabelaPessoas = document.getElementById('tabelaPessoas');
+      const semRegistros = document.getElementById('semRegistros');
+      const btnSalvar = document.getElementById('btnSalvar');
+      const btnCancelar = document.getElementById('btnCancelar');
+      const pessoaIdInput = document.getElementById('pessoaId');
+      
+      let editandoId = null;
+
+      // Carregar pessoas ao iniciar
+      carregarPessoas();
+
+      // Form submit
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        salvarPessoa();
+      });
+
+      // Botão cancelar
+      btnCancelar.addEventListener('click', limparFormulario);
+
+      // Função para carregar pessoas
+      async function carregarPessoas() {
+        try {
+          // Aqui você pode modificar para carregar de uma tabela específica
+          // ou implementar um endpoint que consolide todos os tipos
+          const response = await fetch(`${API_BASE}/alunos`);
+          if (!response.ok) throw new Error('Erro ao carregar dados');
+          
+          const data = await response.json();
+          if (data.success && data.data.length > 0) {
+            exibirPessoas(data.data);
+          } else {
+            semRegistros.style.display = 'block';
+            tabelaPessoas.innerHTML = '';
+          }
+        } catch (error) {
+          console.error('Erro:', error);
+          alert('Erro ao carregar pessoas');
+        }
+      }
+
+      // Função para exibir pessoas na tabela
+      function exibirPessoas(pessoas) {
+        if (pessoas.length === 0) {
+          semRegistros.style.display = 'block';
+          tabelaPessoas.innerHTML = '';
+          return;
+        }
+        
+        semRegistros.style.display = 'none';
+        tabelaPessoas.innerHTML = '';
+        
+        pessoas.forEach(pessoa => {
+          const tr = document.createElement('tr');
+          
+          tr.innerHTML = `
+            <td>${pessoa.id || pessoa.codigo}</td>
+            <td>${pessoa.nome}</td>
+            <td>${pessoa.email || 'N/A'}</td>
+            <td>${formatarSexo(pessoa.sexo)}</td>
+            <td>Aluno</td> <!-- Aqui você pode adaptar para mostrar o tipo correto -->
+            <td class="action-btns">
+              <button class="btn btn-primary btn-editar" data-id="${pessoa.id}">Editar</button>
+              <button class="btn btn-danger btn-excluir" data-id="${pessoa.id}">Excluir</button>
+            </td>
+          `;
+          
+          tabelaPessoas.appendChild(tr);
+        });
+        
+        // Adicionar eventos aos botões
+        document.querySelectorAll('.btn-editar').forEach(btn => {
+          btn.addEventListener('click', function() {
+            editarPessoa(this.getAttribute('data-id'));
+          });
+        });
+        
+        document.querySelectorAll('.btn-excluir').forEach(btn => {
+          btn.addEventListener('click', function() {
+            excluirPessoa(this.getAttribute('data-id'));
+          });
+        });
+      }
+
+      // Função para formatar sexo
+      function formatarSexo(sexo) {
+        const opcoes = {
+          'masculino': 'Masculino',
+          'feminino': 'Feminino',
+          'nao_binario': 'Não Binário',
+          'outros': 'Outros'
+        };
+        return opcoes[sexo] || sexo;
+      }
+
+      // Função para salvar pessoa
+      async function salvarPessoa() {
+        const pessoa = {
+          codigo: document.getElementById('codigo').value,
+          nome: document.getElementById('nome').value,
+          email: document.getElementById('email').value,
+          sexo: document.querySelector('input[name="sexo"]:checked').value,
+          tipo: document.getElementById('tipo').value
+        };
+        
+        try {
+          let endpoint, method;
+          
+          if (editandoId) {
+            endpoint = `${API_BASE}/alunos/${editandoId}`; // Adaptar para o tipo correto
+            method = 'PUT';
+          } else {
+            endpoint = `${API_BASE}/alunos`; // Adaptar para o tipo correto
+            method = 'POST';
+          }
+          
+          const response = await fetch(endpoint, {
+            method: method,
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(pessoa)
+          });
+          
+          const data = await response.json();
+          
+          if (data.success) {
+            alert(`Pessoa ${editandoId ? 'atualizada' : 'cadastrada'} com sucesso!`);
+            limparFormulario();
+            carregarPessoas();
+          } else {
+            throw new Error(data.error || 'Erro ao salvar');
+          }
+        } catch (error) {
+          console.error('Erro:', error);
+          alert('Erro ao salvar pessoa: ' + error.message);
+        }
+      }
+
+      // Função para editar pessoa
+      async function editarPessoa(id) {
+        try {
+          // Aqui você pode modificar para buscar do endpoint correto baseado no tipo
+          const response = await fetch(`${API_BASE}/alunos/${id}`);
+          if (!response.ok) throw new Error('Erro ao carregar dados');
+          
+          const data = await response.json();
+          if (data.success) {
+            const pessoa = data.data;
+            
+            // Preencher formulário
+            pessoaIdInput.value = pessoa.id;
+            document.getElementById('codigo').value = pessoa.codigo || pessoa.id;
+            document.getElementById('nome').value = pessoa.nome;
+            document.getElementById('email').value = pessoa.email || '';
+            
+            // Selecionar sexo
+            document.querySelectorAll('input[name="sexo"]').forEach(radio => {
+              radio.checked = radio.value === pessoa.sexo;
+            });
+            
+            document.getElementById('tipo').value = 'aluno'; // Adaptar conforme o tipo
+            
+            // Alterar botão
+            btnSalvar.textContent = 'Atualizar';
+            editandoId = id;
+            
+            // Rolagem para o formulário
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        } catch (error) {
+          console.error('Erro:', error);
+          alert('Erro ao carregar pessoa para edição');
+        }
+      }
+
+      // Função para excluir pessoa
+      async function excluirPessoa(id) {
+        if (!confirm('Tem certeza que deseja excluir esta pessoa?')) return;
+        
+        try {
+          // Adaptar para o endpoint correto
+          const response = await fetch(`${API_BASE}/alunos/${id}`, {
+            method: 'DELETE'
+          });
+          
+          const data = await response.json();
+          
+          if (data.success) {
+            alert('Pessoa excluída com sucesso!');
+            carregarPessoas();
+          } else {
+            throw new Error(data.error || 'Erro ao excluir');
+          }
+        } catch (error) {
+          console.error('Erro:', error);
+          alert('Erro ao excluir pessoa: ' + error.message);
+        }
+      }
+
+      // Função para limpar formulário
+      function limparFormulario() {
+        form.reset();
+        pessoaIdInput.value = '';
+        btnSalvar.textContent = 'Cadastrar';
+        editandoId = null;
+      }
+    });
+  </script>
+</body>
+</html>
